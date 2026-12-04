@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ha">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>STUDIO_MC ABDULL GDG</title>
+<style>
+:root{--gold:#d6ad45;--gold2:#ffe39a;--bg:#080808;--panel:#151515;--muted:#b9b1a0}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#29200d 0,#080808 43%);color:#fff;font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+.wrap{width:min(760px,100%);margin:auto;padding:22px 16px 40px}
+header{text-align:center;padding:22px 12px 26px;border-bottom:1px solid #5c471b}
+.logo{display:inline-flex;align-items:center;justify-content:center;width:72px;height:72px;border:2px solid var(--gold);border-radius:50%;color:var(--gold2);font-weight:900;font-size:24px;box-shadow:0 0 24px #d6ad4533;margin-bottom:12px}
+h1{font-size:clamp(23px,6vw,36px);margin:0;color:var(--gold2);letter-spacing:1px}
+.tag{color:var(--muted);margin:9px 0 0;font-size:14px;letter-spacing:2px}
+h2{font-size:19px;color:var(--gold2);margin:26px 0 14px}
+.tracks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.track{background:linear-gradient(145deg,#211b0e,#121212);border:1px solid #70571e;color:white;padding:17px 12px;border-radius:15px;text-align:left;min-height:105px;cursor:pointer;transition:.2s}
+.track:active{transform:scale(.98)}
+.track.active{border-color:var(--gold2);box-shadow:0 0 18px #d6ad4540}
+.track .num{display:block;color:var(--gold);font-size:12px;font-weight:bold;margin-bottom:9px}
+.track strong{font-size:15px;line-height:1.4}
+.track small{display:block;color:var(--muted);margin-top:7px}
+.panel{background:#111;border:1px solid #4b3a18;border-radius:16px;padding:17px;margin-top:20px}
+.now{display:flex;align-items:center;gap:12px}
+.disc{width:48px;height:48px;border-radius:50%;background:conic-gradient(#f4d77e,#795a16,#f4d77e,#211707);display:grid;place-items:center;color:#090909;font-weight:bold;flex:none}
+.now strong{color:var(--gold2)}
+#status{color:var(--muted);font-size:13px;margin-top:5px}
+.controls{display:flex;gap:10px;margin-top:15px}
+button.control{border:0;border-radius:30px;padding:11px 20px;font-weight:bold;cursor:pointer}
+#playPause{background:var(--gold);color:#111}
+#stop{background:#292929;color:#fff;border:1px solid #555}
+label{display:block;color:var(--gold2);font-size:14px;margin:13px 0 7px}
+input[type=text]{width:100%;padding:13px;border-radius:10px;border:1px solid #59451b;background:#090909;color:white;font-size:16px}
+input[type=file]{width:100%;color:var(--muted);font-size:14px;margin-top:6px}
+.primary{margin-top:13px;background:var(--gold);color:#111;border:0;border-radius:10px;padding:12px 16px;font-weight:bold;width:100%;font-size:15px;cursor:pointer}
+audio{width:100%;margin-top:14px;display:none}
+.note{color:#aaa;font-size:12px;line-height:1.6;margin-top:14px}
+footer{text-align:center;color:#766b55;font-size:12px;margin-top:28px}
+@media(max-width:390px){.tracks{grid-template-columns:1fr}.track{min-height:85px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">MC</div>
+  <h1>STUDIO_MC ABDULL GDG</h1>
+  <p class="tag">GOMBE TO THE WORLD</p>
+</header>
+
+<main>
+  <h2>Zaɓi salon waƙa</h2>
+  <div class="tracks">
+    <button class="track" data-track="rap"><span class="num">TRACK 1</span><strong>Rap Namiji</strong><small>Rap-style demo beat</small></button>
+    <button class="track" data-track="amapiano"><span class="num">TRACK 2</span><strong>Amapiano Namiji</strong><small>Amapiano-style demo beat</small></button>
+    <button class="track" data-track="female"><span class="num">TRACK 3</span><strong>Muryar Mata</strong><small>Soft melody demo</small></button>
+    <button class="track" data-track="duet"><span class="num">TRACK 4</span><strong>Duet</strong><small>Duet-style demo beat</small></button>
+  </div>
+
+  <section class="panel">
+    <div class="now">
+      <div class="disc">♪</div>
+      <div><strong id="trackTitle">Babu waƙa da aka zaɓa</strong><div id="status">Danna ɗaya daga cikin Track domin sauraron demo.</div></div>
+    </div>
+    <div class="controls">
+      <button class="control" id="playPause">▶ Kunna</button>
+      <button class="control" id="stop">■ Tsaya</button>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2 style="margin-top:0">Sunan mai waƙa da loda waƙa</h2>
+    <label for="artist">Rubuta sunanka</label>
+    <input id="artist" type="text" placeholder="Misali: MC Abdull GDG">
+    <label for="audioFile">Zaɓi waƙarka daga wayarka (MP3, WAV, M4A...)</label>
+    <input id="audioFile" type="file" accept="audio/*">
+    <button class="primary" id="loadBtn">Loda / Kunna waƙata</button>
+    <audio id="uploadedAudio" controls></audio>
+    <p class="note">Lura: Track guda huɗun nan suna kunna demo beat da browser ya samar; ba cikakkiyar waƙa ko muryar mawaƙi ba ce. Don jin waƙarka ta gaske, loda fayil ɗin audio daga wayarka a sama. Fayil ɗin yana kunne a wannan wayar kawai.</p>
+  </section>
+</main>
+<footer>© STUDIO_MC ABDULL GDG · Gombe To The World</footer>
+</div>
+<script>
+let ctx=null, master=null, timer=null, playing=false, step=0, current=null, nodes=[];
+const titles={rap:"TRACK 1 - Rap Namiji",amapiano:"TRACK 2 - Amapiano Namiji",female:"TRACK 3 - Muryar Mata",duet:"TRACK 4 - Duet"};
+const $=id=>document.getElementById(id);
+function audioSetup(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=.24;master.connect(ctx.destination);}if(ctx.state==="suspended")ctx.resume();}
+function tone(freq,duration,type="sine",volume=.15,when=0){
+ const osc=ctx.createOscillator(), gain=ctx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,ctx.currentTime+when);
+ gain.gain.setValueAtTime(.0001,ctx.currentTime+when);gain.gain.exponentialRampToValueAtTime(volume,ctx.currentTime+when+.012);gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+when+duration);
+ osc.connect(gain);gain.connect(master);osc.start(ctx.currentTime+when);osc.stop(ctx.currentTime+when+duration+.03);nodes.push(osc);
+}
+function kick(when){tone(58,.18,"sine",.8,when)}
+function hat(when){tone(6500,.035,"square",.045,when)}
+function snare(when){tone(190,.10,"triangle",.22,when);tone(1200,.045,"square",.035,when)}
+function beat(){
+ if(!playing||!ctx)return;
+ const t=0;
+ const style=current;
+ if(style==="rap"){if(step%4===0)kick(t);if(step%8===4)snare(t);if(step%2===0)hat(t);if(step%16===0)tone(110,.22,"sawtooth",.08,t);}
+ if(style==="amapiano"){if(step%8===0||step%8===5)kick(t);if(step%4===2)hat(t);if(step%16===0)tone(130,.3,"sine",.18,t);if(step%16===8)tone(164.8,.25,"sine",.13,t);}
+ if(style==="female"){if(step%4===0)tone([392,440,523,440][(step/4)%4],.35,"sine",.12,t);if(step%8===0)kick(t);if(step%4===2)hat(t);}
+ if(style==="duet"){if(step%4===0)kick(t);if(step%8===4)snare(t);if(step%2===0)hat(t);if(step%8===0)tone(step%16===0?330:392,.25,"triangle",.11,t);}
+ step=(step+1)%16;
+}
+function start(style){
+ stopBeat();audioSetup();current=style;playing=true;step=0;
+ $("trackTitle").textContent=titles[style];$("status").textContent="Demo beat yana kunne.";
+ document.querySelectorAll(".track").forEach(b=>b.classList.toggle("active",b.dataset.track===style));
+ beat();timer=setInterval(beat,style==="amapiano"?180:210);$("playPause").textContent="Ⅱ Dakata";
+}
+function stopBeat(){playing=false;if(timer){clearInterval(timer);timer=null;}nodes.forEach(n=>{try{n.stop()}catch(e){}});nodes=[];$("playPause").textContent="▶ Kunna";document.querySelectorAll(".track").forEach(b=>b.classList.remove("active"));}
+document.querySelectorAll(".track").forEach(b=>b.addEventListener("click",()=>start(b.dataset.track)));
+$("playPause").addEventListener("click",()=>{if(!current){$("status").textContent="Da farko zaɓi Track.";return;}if(playing){stopBeat();$("status").textContent="An dakatar da demo.";}else start(current);});
+$("stop").addEventListener("click",()=>{stopBeat();$("status").textContent="An tsaya.";});
+let fileUrl=null;
+$("loadBtn").addEventListener("click",()=>{
+ const file=$("audioFile").files[0],name=$("artist").value.trim();
+ if(!file){$("status").textContent="Da farko zaɓi fayil ɗin waƙa.";return;}
+ stopBeat();const audio=$("uploadedAudio");if(fileUrl)URL.revokeObjectURL(fileUrl);fileUrl=URL.createObjectURL(file);audio.src=fileUrl;audio.style.display="block";audio.play().catch(()=>{});
+ $("trackTitle").textContent=name?("Waƙar: "+name):file.name;$("status").textContent="An loda waƙarka. Yi amfani da controls na audio domin kunnawa.";
+});
+</script>
+</body>
+</html>
